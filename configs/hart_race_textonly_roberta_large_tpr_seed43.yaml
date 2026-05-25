@@ -1,0 +1,24 @@
+# RACE-compatible HART split, pure RoBERTa-large 4-way text-only control.
+
+model_name: "roberta-large"
+task: "l1"
+run_name: "race_textonly_roberta_large_tpr_seed43"
+output_dir: "outputs"
+local_files_only: true
+seed: 43
+disable_tqdm: true
+
+data_dir: "data/hart_race"
+batch_size: 4
+grad_accum: 8
+
+use_text_only_four_way_model: true
+content_loss_weight: 0.0
+expression_loss_weight: 0.0
+joint_loss_weight: 1.0
+four_way_class_weights: [1.0, 1.0, 3.0, 0.75]
+aa_ah_margin_loss_weight: 0.2
+aa_ah_margin: 0.75
+selection_metric: "macro_tpr_at_1pct_fpr"
+dropout: 0.1
+max_grad_norm: 1.0

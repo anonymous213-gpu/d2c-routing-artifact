@@ -1,0 +1,39 @@
+# RACE-compatible HART split, RoBERTa-base gated routing.
+# Separate RoBERTa-base encoders for content and expression branches.
+
+model_name: "roberta-base"
+task: "l1"
+run_name: "race_dualencoder_roberta_base_no_syntax_aa_rank_seed44"
+output_dir: "outputs"
+local_files_only: true
+seed: 44
+disable_tqdm: true
+
+data_dir: "data/hart_race"
+batch_size: 4
+grad_accum: 8
+
+use_dual_encoder_feature_model: true
+use_rst_features: true
+rst_feature_dir: "data/hart_race/rst_features"
+use_linguistic_content_features: true
+use_linguistic_expression_features: true
+linguistic_feature_dir: "data/hart_race/linguistic_features_no_syntax"
+content_feature_hidden: 128
+expression_feature_hidden: 64
+joint_hidden: 256
+
+content_loss_weight: 1.0
+expression_loss_weight: 1.0
+joint_loss_weight: 1.0
+four_way_class_weights: [1.0, 1.0, 3.0, 1.0]
+aa_ah_margin_loss_weight: 0.2
+aa_ah_margin: 0.75
+aa_ovr_ranking_loss_weight: 0.1
+aa_ovr_ranking_margin: 0.5
+aa_ovr_hard_negative_fraction: 0.5
+adversarial_loss_weight: 0.0
+adversarial_lambda: 0.0
+selection_metric: "aa_weighted_macro_tpr_at_1pct_fpr"
+dropout: 0.1
+max_grad_norm: 1.0

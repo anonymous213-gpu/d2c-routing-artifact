@@ -1,0 +1,25 @@
+# Base config — shared defaults for all HART tasks
+model_name: "roberta-large"
+max_length: 512
+batch_size: 4
+grad_accum: 8
+learning_rate: 1.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.06
+num_epochs: 5
+seed: 42
+fp16: true
+
+# Data — fill in your actual paths
+data_dir: "data/hart"
+train_file: "train.tsv"
+dev_file:   "dev.tsv"
+test_file:  "test.tsv"
+
+# Output
+output_dir: "outputs"
+
+# Label mapping used by HARTDataset
+# Four raw classes: HH=0, HA=1, AH=2, AA=3
+# task is set per-config (l1 / l2 / l3)
+task: null
